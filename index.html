@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoanCalc - Professional Loan Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+                <h1>LoanCalc</h1>
+            </div>
+            <p class="tagline">Professional Loan & Mortgage Calculator</p>
+        </header>
+
+        <main class="calculator-wrapper">
+            <section class="input-section">
+                <h2>Loan Details</h2>
+                <form id="loanForm">
+                    <div class="form-group">
+                        <label for="loanAmount">Loan Amount</label>
+                        <div class="input-prefix">
+                            <span class="prefix">$</span>
+                            <input type="number" id="loanAmount" value="300000" min="1000" step="1000" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interestRate">Annual Interest Rate</label>
+                        <div class="input-suffix">
+                            <input type="number" id="interestRate" value="6.5" min="0" max="30" step="0.01" required>
+                            <span class="suffix">%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanTerm">Loan Term</label>
+                        <div class="input-suffix">
+                            <input type="number" id="loanTerm" value="30" min="1" max="50" step="1" required>
+                            <span class="suffix">years</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group extra-payment">
+                        <label for="extraPayment">Extra Monthly Payment (Optional)</label>
+                        <div class="input-prefix">
+                            <span class="prefix">$</span>
+                            <input type="number" id="extraPayment" value="0" min="0" step="50">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">Calculate Loan</button>
+                </form>
+            </section>
+
+            <section class="results-section" id="resultsSection">
+                <h2>Loan Summary</h2>
+                <div class="summary-cards">
+                    <div class="card primary">
+                        <div class="card-label">Monthly Payment</div>
+                        <div class="card-value" id="monthlyPayment">$0</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-label">Total Interest</div>
+                        <div class="card-value" id="totalInterest">$0</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-label">Total Cost</div>
+                        <div class="card-value" id="totalCost">$0</div>
+                    </div>
+                    <div class="card" id="payoffCard">
+                        <div class="card-label">Payoff Date</div>
+                        <div class="card-value" id="payoffDate">-</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="loanChart"></canvas>
+                </div>
+
+                <div class="savings-highlight" id="savingsHighlight" style="display: none;">
+                    <div class="savings-icon">💰</div>
+                    <div class="savings-text">
+                        <strong>You'll save <span id="interestSaved">$0</span> in interest</strong>
+                        <span>and pay off <span id="monthsSaved">0</span> months early!</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <section class="amortization-section" id="amortizationSection">
+            <h2>Amortization Schedule</h2>
+            <div class="schedule-controls">
+                <button id="toggleSchedule" class="toggle-btn">Show Schedule</button>
+                <button id="exportBtn" class="export-btn">Export CSV</button>
+            </div>
+            <div class="schedule-wrapper" id="scheduleWrapper" style="display: none;">
+                <div class="schedule-table-container">
+                    <table id="amortizationTable">
+                        <thead>
+                            <tr>
+                                <th>Payment #</th>
+                                <th>Payment Date</th>
+                                <th>Payment</th>
+                                <th>Principal</th>
+                                <th>Interest</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="amortizationBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 LoanCalc. Professional financial calculations.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
